@@ -31,8 +31,8 @@
   var stato = { q: '', citta: null };
 
   // I temi dei luoghi della redazione stanno solo nei dati di partenza, non nel foglio.
-  var TEMI_REDAZIONE = {};
-  (window.PLETHORA_LUOGHI || []).forEach(function (d) { TEMI_REDAZIONE[d.id] = d.tags; });
+  var TEMI_REDAZIONE = {}, ORDINE_REDAZIONE = {};
+  (window.PLETHORA_LUOGHI || []).forEach(function (d, i) { TEMI_REDAZIONE[d.id] = d.tags; ORDINE_REDAZIONE[d.id] = i + 1; });
 
   function caricaLuoghi(lista) {
     luoghi = lista.filter(function (d) { return d && d.name && d.city; }).map(function (d) {
@@ -44,6 +44,8 @@
         tutto: ' ' + parole([d.name, d.cat, d.zona, d.addr, d.text, d.info, d.tip, d.kw, d.city, d.country].join(' '))
       });
     });
+    // Prima i racconti dei lettori, dal più recente, poi le schede della redazione nel loro ordine.
+    luoghi.sort(function (a, b) { return (ORDINE_REDAZIONE[a.id] || 0) - (ORDINE_REDAZIONE[b.id] || 0); });
     var conta = {};
     luoghi.forEach(function (d) { conta[d.city] = (conta[d.city] || 0) + 1; });
     citta = Object.keys(conta).map(function (c) { return { nome: c, n: conta[c], chiave: parole(c) }; })
