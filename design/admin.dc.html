@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Admin · PLETHORA</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=Jost:wght@300;400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4EFE8}
+.f{width:100%;box-sizing:border-box;border:1px solid #BDAF9E;background:#FBF9F6;padding:10px 12px;font:300 15px 'Jost',sans-serif;color:#4A3B2F;border-radius:0}
+.lab{display:block;margin:0 0 6px;font-size:11px;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;color:#6E7A67}
+.row:hover{background:#EAE3D9!important}
+@media (max-width:800px){.sec{padding:24px 16px!important}.split{flex-direction:column}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+</style>
+</helmet>
+<div style="font-family:'Jost','Helvetica Neue',Arial,sans-serif;font-weight:300;font-size:16px;line-height:1.6;color:#4A3B2F;background:#F4EFE8;min-height:100%">
+
+<header style="border-bottom:1px solid #BDAF9E;background:#F4EFE8">
+<div style="max-width:1240px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+<div style="display:flex;align-items:center;gap:14px">
+<svg width="30" height="30" viewBox="0 0 40 40" fill="none" stroke="#4A3B2F" stroke-width="1" aria-hidden="true"><circle cx="20" cy="20" r="18.5"></circle><path d="M20 33V14M20 22l-6-5M20 19l6-5M20 26l-8-4M20 25l7-3M14 17l-2-4M26 14l2-4"></path></svg>
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:20px;letter-spacing:0.3em">PLETHORA</span>
+<span style="font-size:11px;font-weight:400;letter-spacing:0.25em;text-transform:uppercase;color:#6E7A67;border:1px solid #6E7A67;padding:2px 8px">Admin</span>
+</div>
+<a href="Main.dc.html" style="font-size:12px;font-weight:400;letter-spacing:0.16em;text-transform:uppercase;color:#4A3B2F;text-decoration:none">Vedi la guida ↗</a>
+</div>
+</header>
+
+<section class="sec" style="padding:40px 24px">
+<div style="max-width:1240px;margin:0 auto">
+<p style="margin:0 0 6px;font-size:12px;font-weight:400;letter-spacing:0.25em;text-transform:uppercase;color:#6E7A67">Bentornato</p>
+<h1 style="margin:0 0 6px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:40px;line-height:1.15">{{headline}}</h1>
+<p style="margin:0 0 28px;font-size:14px;color:#8C735C">Dati di esempio, per mostrare come funzionerà.</p>
+
+<div class="kpi" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:32px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+<div style="background:#FBF9F6;border:1px solid #EAE3D9;padding:18px 20px"><p class="lab" style="margin:0">{{k.label}}</p><p style="margin:4px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:40px;line-height:1">{{k.n}}</p></div>
+</sc-for>
+</div>
+
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<sc-if value="{{t.on}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{t.pick}}" aria-pressed="true" style="min-height:40px;padding:0 16px;border:1px solid #6E7A67;border-radius:999px;background:#6E7A67;color:#F4EFE8;font:300 14px Jost,sans-serif;cursor:pointer">{{t.label}}</button></sc-if>
+<sc-if value="{{t.off}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{t.pick}}" aria-pressed="false" style="min-height:40px;padding:0 16px;border:1px solid #BDAF9E;border-radius:999px;background:#F4EFE8;color:#4A3B2F;font:300 14px Jost,sans-serif;cursor:pointer">{{t.label}}</button></sc-if>
+</sc-for>
+</div>
+
+<sc-if value="{{isStories}}" hint-placeholder-val="{{ true }}">
+<div class="split" style="display:flex;gap:24px;align-items:flex-start">
+<div style="flex:1 1 380px;min-width:0;background:#FBF9F6;border:1px solid #EAE3D9">
+<sc-for list="{{list}}" as="r" hint-placeholder-count="5">
+<button type="button" class="row" onClick="{{r.pick}}" style="display:flex;width:100%;text-align:left;gap:12px;align-items:flex-start;padding:16px 18px;border:0;border-bottom:1px solid #EAE3D9;background:{{r.bg}};cursor:pointer;font:inherit;color:inherit">
+<span style="flex:1;min-width:0"><span style="display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:20px;line-height:1.2">{{r.name}}</span><span style="display:block;font-size:14px;color:#6E7A67">{{r.place}} · {{r.date}}</span></span>
+<span style="flex:none;font-size:11px;font-weight:400;letter-spacing:0.15em;text-transform:uppercase;padding:3px 8px;border:1px solid {{r.c}};color:{{r.c}}">{{r.status}}</span>
+</button>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:24px 18px;color:#6E7A67">Niente qui. Tutto letto.</p></sc-if>
+</div>
+
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{ true }}">
+<div style="flex:1.4 1 480px;min-width:0;background:#FBF9F6;border:1px solid #EAE3D9;padding:28px">
+<p class="lab" style="margin:0">{{sel.place}}</p>
+<h2 style="margin:4px 0 4px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:32px;line-height:1.15">{{sel.name}}</h2>
+<p style="margin:0 0 18px;font-size:14px;color:#6E7A67">{{sel.addr}} · inviato il {{sel.date}} da {{sel.sign}}</p>
+<p style="margin:0 0 18px;padding-left:16px;border-left:1px solid #BDAF9E;white-space:pre-line">{{sel.text}}</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin-bottom:22px;font-size:14px">
+<div><p class="lab">Consiglio</p><p style="margin:0">{{sel.tip}}</p></div>
+<div><p class="lab">Tempo</p><p style="margin:0">{{sel.time}}</p></div>
+<div><p class="lab">Periodo migliore</p><p style="margin:0">{{sel.period}}</p></div>
+</div>
+<div style="border-top:1px solid #EAE3D9;padding-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px">
+<div><label class="lab" for="cat">Tipo di luogo (per i filtri)</label><select id="cat" class="f" value="{{sel.cat}}" onChange="{{setCat}}"><option>Caffè</option><option>Enoteca</option><option>Libreria</option><option>Parco o giardino</option><option>Ristorante</option><option>Bottega</option><option>Borgo</option><option>Panorama</option><option>Dove dormire</option><option>Angolo segreto</option></select></div>
+<div><label class="lab" for="zn">Quartiere o zona</label><input id="zn" class="f" value="{{sel.zone}}" onChange="{{setZone}}"></div>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+<button type="button" onClick="{{approve}}" style="min-height:46px;padding:0 26px;border:0;background:#6E7A67;color:#F4EFE8;font:400 12px Jost,sans-serif;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer">Approva e pubblica</button>
+<button type="button" onClick="{{reject}}" style="min-height:46px;padding:0 22px;border:1px solid #4A3B2F;background:transparent;color:#4A3B2F;font:400 12px Jost,sans-serif;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer">Scarta</button>
+<button type="button" onClick="{{reset}}" style="min-height:46px;padding:0 18px;border:0;background:none;color:#6E7A67;font:400 12px Jost,sans-serif;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;text-decoration:underline">Rimetti da leggere</button>
+</div>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin:16px 0 0;padding:10px 14px;background:#EAE3D9;font-size:15px">{{toast}}</p></sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isFeedback}}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px">
+<sc-for list="{{fb}}" as="f" hint-placeholder-count="4">
+<div style="background:#FBF9F6;border:1px solid #EAE3D9;padding:20px 22px;opacity:{{f.op}}">
+<p class="lab" style="margin:0">{{f.topic}} · {{f.date}}</p>
+<p style="margin:8px 0 0">{{f.text}}</p>
+<p style="margin:8px 0 0;font-size:14px;color:#6E7A67">{{f.dest}}</p>
+<button type="button" onClick="{{f.toggle}}" style="margin-top:12px;padding:6px 0;border:0;border-bottom:1px solid #6E7A67;background:none;color:#4A3B2F;font:400 11px Jost,sans-serif;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer">{{f.btn}}</button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p){
+    super(p);
+    this.state = { tab: 'todo', sel: 's1', toast: '', fbRead: {}, rows: [
+      { id: 's1', name: 'Café des Arts', city: 'Montpellier', country: 'Francia', addr: 'Una via secondaria del centro', date: '12 dic', sign: 'Edo', status: 'todo', cat: 'Caffè', zone: 'Écusson', text: 'Un bar piccolo in una via dove non passa quasi nessuno. Ho preso un caffè e ho letto per un\'ora senza guardare il telefono.', tip: 'Il tavolino vicino alla finestra', time: 'Qualche ora', period: 'Le mattine d\'inverno' },
+      { id: 's2', name: 'Panchina sul Lungotevere', city: 'Roma', country: 'Italia', addr: 'Lungotevere degli Anguillara', date: '11 dic', sign: 'M.', status: 'todo', cat: 'Panorama', zone: 'Trastevere', text: 'Al tramonto la luce cade sull\'Isola Tiberina e il rumore del traffico sparisce sotto il fiume.', tip: 'Scendi sulla banchina', time: 'Il tempo di un caffè', period: 'Al tramonto' },
+      { id: 's3', name: 'Libreria di quartiere', city: 'Lisbona', country: 'Portogallo', addr: 'Bairro Alto', date: '10 dic', sign: 'Anonimo', status: 'todo', cat: 'Libreria', zone: 'Bairro Alto', text: 'Scaffali di legno, un gatto sul bancone e il proprietario che consiglia libri in tre lingue.', tip: 'Chiedi un romanzo portoghese tradotto', time: 'Qualche ora', period: 'Pomeriggio' },
+      { id: 's4', name: 'Il Goccetto', city: 'Roma', country: 'Italia', addr: 'Via dei Banchi Vecchi 14', date: '2 dic', sign: 'Redazione', status: 'ok', cat: 'Enoteca', zone: 'Centro storico', text: 'Scheda della redazione già pubblicata.', tip: '-', time: '-', period: '-' },
+      { id: 's5', name: 'Bar con slot', city: 'Milano', country: 'Italia', addr: 'Zona stazione', date: '1 dic', sign: 'X', status: 'no', cat: 'Caffè', zone: '', text: 'Testo promozionale, fuori dallo spirito della guida.', tip: '-', time: '-', period: '-' }
+    ] };
+  }
+  upd(patch, toast) { const id = this.state.sel; this.setState({ rows: this.state.rows.map((r) => r.id === id ? Object.assign({}, r, patch) : r), toast: toast || '' }); }
+  renderVals() {
+    const S = { todo: ['Da leggere', '#8C735C'], ok: ['Pubblicato', '#6E7A67'], no: ['Scartato', '#4A3B2F'] };
+    const FB = [
+      { topic: 'Itinerari pronti', date: '12 dic', text: 'Mi piacerebbe trovare percorsi di un weekend già pronti, con tre o quattro luoghi vicini.', dest: 'Destinazione: Lisbona' },
+      { topic: 'Mappa e ricerca', date: '11 dic', text: 'Sarebbe utile vedere quanto dista ogni luogo da dove mi trovo.', dest: '' },
+      { topic: 'Salvare i preferiti', date: '9 dic', text: 'Vorrei salvare i luoghi che mi piacciono per ritrovarli dopo.', dest: '' },
+      { topic: 'Nuove destinazioni', date: '8 dic', text: 'Più borghi italiani, non solo grandi città.', dest: 'Destinazione: le Langhe' }
+    ];
+    const rows = this.state.rows, tab = this.state.tab;
+    const cnt = (s) => rows.filter((r) => r.status === s).length;
+    const fbNew = FB.filter((f, i) => !this.state.fbRead[i]).length;
+    const vis = tab === 'all' ? rows : rows.filter((r) => r.status === tab);
+    const sel = rows.find((r) => r.id === this.state.sel);
+    const T = [['todo', 'Da leggere (' + cnt('todo') + ')'], ['ok', 'Pubblicati'], ['no', 'Scartati'], ['all', 'Tutti'], ['fb', 'Feedback (' + fbNew + ')']];
+    return {
+      headline: cnt('todo') ? cnt('todo') + (cnt('todo') === 1 ? ' racconto ti aspetta' : ' racconti ti aspettano') : 'Hai letto tutto',
+      kpis: [{ label: 'Da leggere', n: cnt('todo') }, { label: 'Nella guida', n: 15 + cnt('ok') - 1 }, { label: 'Scartati', n: cnt('no') }, { label: 'Feedback nuovi', n: fbNew }],
+      tabs: T.map((t) => ({ label: t[1], on: tab === t[0], off: tab !== t[0], pick: () => this.setState({ tab: t[0], toast: '' }) })),
+      isStories: tab !== 'fb', isFeedback: tab === 'fb',
+      list: vis.map((r) => ({ name: r.name, place: r.city + ', ' + r.country, date: r.date, status: S[r.status][0], c: S[r.status][1], bg: r.id === this.state.sel ? '#EAE3D9' : 'transparent', pick: () => this.setState({ sel: r.id, toast: '' }) })),
+      empty: vis.length === 0,
+      hasSel: !!sel,
+      sel: sel ? Object.assign({}, sel, { place: sel.city + ', ' + sel.country + ' · ' + S[sel.status][0] }) : {},
+      setCat: (e) => this.upd({ cat: e.target.value }),
+      setZone: (e) => this.upd({ zone: e.target.value }),
+      approve: () => this.upd({ status: 'ok' }, 'Pubblicato: la scheda e il segnaposto sono nella guida.'),
+      reject: () => this.upd({ status: 'no' }, 'Scartato: non comparirà nella guida.'),
+      reset: () => this.upd({ status: 'todo' }, 'Rimesso tra i racconti da leggere.'),
+      hasToast: !!this.state.toast, toast: this.state.toast,
+      fb: FB.map((f, i) => Object.assign({}, f, { op: this.state.fbRead[i] ? 0.55 : 1, btn: this.state.fbRead[i] ? 'Segna come nuovo' : 'Segna come letto', toggle: () => this.setState({ fbRead: Object.assign({}, this.state.fbRead, { [i]: !this.state.fbRead[i] }) }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

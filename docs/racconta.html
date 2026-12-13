@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Racconta un luogo · PLETHORA</title>
+<meta name="description" content="Racconta un luogo che ami: diventa una tappa della guida PLETHORA.">
+<meta property="og:title" content="Racconta un luogo · PLETHORA">
+<meta property="og:description" content="Racconta un luogo che ami: diventa una tappa della guida PLETHORA.">
+<meta property="og:locale" content="it_IT">
+<meta name="theme-color" content="#F4EFE8">
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="albero" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5"/><path d="M20 33V14M20 22l-6-5M20 19l6-5M20 26l-8-4M20 25l7-3M14 17l-2-4M26 14l2-4"/></symbol></svg>
+<header class="testata">
+<div class="largo">
+<a class="marchio" href="index.html"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="#4A3B2F" stroke-width="1" aria-hidden="true"><use href="#albero"/></svg>PLETHORA</a>
+<nav class="menu-semplice" aria-label="Principale"><a class="torna" href="index.html">Torna alla guida</a></nav>
+</div>
+</header>
+
+<main id="contenuto">
+<section id="grazie" class="grazie" hidden>
+<div class="stretto">
+<p class="etichetta">Ricevuto</p>
+<h1 tabindex="-1">Grazie, il tuo racconto è arrivato</h1>
+<p class="corsivo">Lo leggiamo con calma, come è giusto. Se è nello spirito della guida, presto lo trovi sulla mappa.</p>
+<a class="bottone linea" href="index.html">Torna alla guida</a>
+</div>
+</section>
+
+<div id="scrivi">
+<section class="sezione">
+<div class="stretto">
+<p class="etichetta">Simple things · Racconta un luogo</p>
+<h1 class="titolo">Racconta la tua esperienza</h1>
+<p class="corsivo">Il bar sotto casa o un villaggio visto in viaggio. Raccontacelo e diventa una tappa della guida.</p>
+</div>
+</section>
+
+<section class="sezione crema" style="padding-block:60px">
+<div class="largo tre">
+<div><div class="numero" aria-hidden="true">I</div><h2>Scegli il luogo</h2><p class="piccolo">Vicino o lontano. Conta che lì tu abbia vissuto le cose con più attenzione.</p></div>
+<div><div class="numero" aria-hidden="true">II</div><h2>Raccontalo</h2><p class="piccolo">Non serve scrivere bene. Ci interessa cosa hai sentito.</p></div>
+<div><div class="numero" aria-hidden="true">III</div><h2>Entra nella guida</h2><p class="piccolo">Leggiamo ogni racconto e pubblichiamo quelli nello spirito di PLETHORA.</p></div>
+</div>
+</section>
+
+<section class="sezione">
+<div class="stretto" data-modulo="tallyRacconto" data-titolo="Racconta un luogo">
+<form id="modulo" class="modulo">
+<div class="campo"><label for="n">Come si chiama</label><input id="n" placeholder="Es. un piccolo bar in una via secondaria" required></div>
+<div class="due">
+<div class="campo"><label for="c">Città o paese</label><input id="c" placeholder="Es. Montpellier" required></div>
+<div class="campo"><label for="na">Nazione</label><input id="na" placeholder="Es. Francia" required></div>
+</div>
+<div class="campo"><label for="z">Indirizzo o zona</label><input id="z" placeholder="Via, quartiere o sentiero" required></div>
+<div class="campo"><label for="s">Raccontaci com'è andata</label><textarea id="s" rows="6" required placeholder="Es. un caffè bevuto piano e un libro aperto sul tavolino, mentre la via intorno quasi non passa nessuno. Cosa hai sentito lì, perché te lo porti dietro."></textarea></div>
+<div class="due">
+<div class="campo"><label for="t">Quanto tempo dedicargli</label><select id="t"><option>Il tempo di un caffè</option><option>Qualche ora</option><option>Una giornata intera</option><option>Un weekend o più</option></select></div>
+<div class="campo"><label for="p">Il periodo migliore</label><input id="p" placeholder="Es. le mattine d'autunno"></div>
+</div>
+<div class="campo"><label for="k">Il consiglio segreto</label><input id="k" placeholder="Cosa ordinare, dove sedersi, cosa non perdere"></div>
+<div class="due">
+<div class="campo"><label for="f">Come vuoi firmarti</label><input id="f" placeholder="Nome o iniziali"></div>
+<div class="campo"><label for="e">Email, non la pubblichiamo</label><input id="e" placeholder="" type="email" autocomplete="email"></div>
+</div>
+<label class="consenso"><input type="checkbox" required>Acconsento alla pubblicazione del mio racconto nella guida di PLETHORA.</label>
+<button type="submit" class="bottone">Aggiungi il mio luogo alla mappa</button>
+<p id="avviso" class="avviso" role="alert" hidden></p>
+</form>
+</div>
+</section>
+</div>
+</main>
+
+<footer class="piede">
+<svg width="28" height="28" viewBox="0 0 40 40" fill="none" stroke="#4A3B2F" stroke-width="1" aria-hidden="true"><use href="#albero"/></svg>
+<div class="nome">PLETHORA</div>
+<p class="corsivo">Coltiva le tue diramazioni</p>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/modulo.js"></script>
+</body>
+</html>

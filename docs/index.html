@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLETHORA · La guida</title>
+<meta name="description" content="Una guida di luoghi da vivere con calma: caffè, enoteche, librerie, parchi e viste, raccontati da chi li ha vissuti davvero.">
+<meta property="og:title" content="PLETHORA · La guida">
+<meta property="og:description" content="Una guida di luoghi da vivere con calma: caffè, enoteche, librerie, parchi e viste, raccontati da chi li ha vissuti davvero.">
+<meta property="og:locale" content="it_IT">
+<meta name="theme-color" content="#F4EFE8">
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/stile.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="albero" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5"/><path d="M20 33V14M20 22l-6-5M20 19l6-5M20 26l-8-4M20 25l7-3M14 17l-2-4M26 14l2-4"/></symbol></svg>
+<header class="testata">
+<div class="largo">
+<a class="marchio" href="index.html"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="#4A3B2F" stroke-width="1" aria-hidden="true"><use href="#albero"/></svg>PLETHORA</a>
+<button type="button" class="apri-menu" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+<nav class="menu" id="menu" aria-label="Principale">
+<a href="#mappa" aria-current="page">La guida</a>
+<a href="#racconti">Racconti</a>
+<a href="racconta.html">Racconta un luogo</a>
+</nav>
+</div>
+</header>
+
+<main id="contenuto">
+<section class="sezione">
+<div class="largo apertura">
+<div>
+<p class="etichetta">La guida</p>
+<h1>Luoghi da VIVERE.</h1>
+<p class="corsivo">Un caffè sotto casa, un borgo a cento chilometri, una città dall'altra parte del mondo. Raccontati da chi li ha vissuti davvero.</p>
+<p class="testo">Osservare, ascoltare, dare tempo alle cose. Questa guida raccoglie i luoghi dove succede, ovunque.</p>
+<a class="bottone" href="racconta.html">Racconta un luogo</a>
+</div>
+<div class="quadro angoli">
+<svg viewBox="0 0 400 500" fill="none" role="img" aria-label="Illustrazione: un albero e un sentiero che porta verso colline lontane, sotto un sole basso, visti da un arco">
+<defs><clipPath id="arc"><path d="M70 440V210a130 130 0 0 1 260 0v230z"></path></clipPath></defs>
+<g clip-path="url(#arc)">
+<rect width="400" height="500" fill="#F4EFE8"></rect>
+<circle cx="255" cy="215" r="36" fill="#FBF9F6" stroke="#BDAF9E" stroke-width="1"></circle>
+<path d="M190 160l7 5 7-5M215 145l5 4 5-4" stroke="#4A3B2F" stroke-width="1" stroke-linecap="round"></path>
+<path d="M70 300c50-30 95-25 140-5s95 10 120-10v155H70z" fill="#BDAF9E" fill-opacity=".55"></path>
+<path d="M70 350c70-35 150-15 200-25s45-15 60-10v125H70z" fill="#6E7A67" fill-opacity=".35"></path>
+<path d="M70 400c80-20 170-10 260-25v65H70z" fill="#6E7A67" fill-opacity=".55"></path>
+<path d="M205 440c-25-20 30-35 10-55s-30-25 5-40 25-20 15-30" stroke="#F4EFE8" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"></path>
+<g stroke="#4A3B2F" stroke-width="1" stroke-linecap="round"><path d="M130 440V290M130 380l-30-24M130 362l28-24M130 342l-22-20M130 322l18-17M100 356l-10-18M158 338l10-18M108 322l-6-14"></path></g>
+<g fill="#6E7A67"><ellipse cx="90" cy="336" rx="7" ry="4" transform="rotate(-40 90 336)"></ellipse><ellipse cx="169" cy="318" rx="7" ry="4" transform="rotate(40 169 318)"></ellipse><ellipse cx="101" cy="306" rx="6" ry="3.5" transform="rotate(-50 101 306)"></ellipse><ellipse cx="149" cy="303" rx="6" ry="3.5" transform="rotate(40 149 303)"></ellipse><ellipse cx="130" cy="286" rx="6" ry="3.5" transform="rotate(90 130 286)"></ellipse><ellipse cx="100" cy="354" rx="6" ry="3.5" transform="rotate(-30 100 354)"></ellipse></g>
+</g>
+<path d="M70 440V210a130 130 0 0 1 260 0v230z" stroke="#4A3B2F" stroke-width="1"></path>
+<path d="M50 440h300" stroke="#4A3B2F" stroke-width="1"></path>
+</svg>
+</div>
+</div>
+</section>
+
+<section id="mappa" class="sezione crema">
+<div class="largo">
+<p class="etichetta">La mappa</p>
+<h2>Dove sei, o dove stai andando</h2>
+<p class="mappa-intro">Avvicinati alla tua città o alla prossima meta. Ogni segnaposto è un racconto.</p>
+<form id="cerca-citta" class="ricerca">
+<label for="citta" class="solo-lettori">Cerca una città sulla mappa</label>
+<input id="citta" type="search" list="elenco-citta" autocomplete="off" placeholder="Cerca una città: Roma, Parigi, Londra">
+<button type="submit" class="bottone">Vai</button>
+</form>
+<datalist id="elenco-citta"></datalist>
+<p class="mappa-esito" role="status"><span id="esito"></span> <a id="racconta-li" href="racconta.html" hidden>Racconta un luogo lì</a></p>
+<div class="mappa-cornice">
+<div id="carta" role="region" aria-label="Mappa dei luoghi della guida"></div>
+<button type="button" id="tutti" class="bottone linea tutti">Tutti i luoghi</button>
+</div>
+</div>
+</section>
+
+<section class="sezione cerca">
+<div class="medio">
+<p class="etichetta">Cerca</p>
+<h2>Che voglia hai oggi</h2>
+<form id="cerca-frase" class="ricerca" role="search">
+<label for="q" class="solo-lettori">Descrivi cosa cerchi</label>
+<input id="q" type="search" autocomplete="off" placeholder="Es. un calice al tramonto, un angolo silenzioso per leggere">
+<button type="submit" class="bottone">Cerca</button>
+</form>
+<p class="nota">Scrivilo come lo diresti a un amico: capiamo noi che luogo cerchi.</p>
+<div class="prova" id="idee">
+<span class="etichetta">Prova con</span>
+<button type="button">«Un calice al tramonto»</button>
+<button type="button">«Leggere in silenzio»</button>
+<button type="button">«Un caffè al banco»</button>
+<button type="button">«Perdermi nel verde»</button>
+<button type="button">«Un pranzo lungo a Monti»</button>
+<button type="button">«Una vista su Roma»</button>
+</div>
+<div role="status">
+<p id="capito" class="capito" hidden></p>
+<p class="conteggio"><span id="conteggio"></span> <a id="vedi" href="#racconti">Vedi i risultati ↓</a> <button type="button" id="azzera" class="come-link" hidden>Azzera</button></p>
+</div>
+<p class="etichetta destinazione" id="per-dest">Per destinazione</p>
+<div class="pillole" id="destinazioni" role="group" aria-labelledby="per-dest"></div>
+</div>
+</section>
+
+<section id="racconti" class="sezione crema">
+<div class="largo">
+<p class="etichetta">I racconti</p>
+<h2>Le ultime scoperte</h2>
+<p class="racconti-intro">Le prime schede le ha scritte la redazione. Presto arriveranno i vostri racconti.</p>
+<noscript><p>Per vedere i luoghi e la mappa serve JavaScript attivo nel browser.</p></noscript>
+<div class="griglia" id="griglia"></div>
+<div class="vuoto" id="vuoto" hidden>
+<p class="corsivo">Qui non abbiamo ancora un posto così.</p>
+<p class="piccolo">Se ne conosci uno, <a href="racconta.html">raccontacelo</a>.</p>
+<button type="button" id="azzera-vuoto" class="bottone linea">Vedi tutti i luoghi</button>
+</div>
+</div>
+</section>
+
+<section class="sezione">
+<div class="largo valori angoli">
+<p class="frase">Vivere lento è un modo di guardare le cose: con attenzione, con tempo, con cura. A casa come in viaggio.</p>
+<hr>
+<div class="quattro">
+<div><div class="numero" aria-hidden="true">I</div><h3>Presenza</h3><p class="piccolo">Esserci davvero, ovunque ci si trovi.</p></div>
+<div><div class="numero" aria-hidden="true">II</div><h3>Verità</h3><p class="piccolo">Solo luoghi vissuti da chi li racconta.</p></div>
+<div><div class="numero" aria-hidden="true">III</div><h3>Piccole cose</h3><p class="piccolo">Una tazzina, un sentiero, una luce.</p></div>
+<div><div class="numero" aria-hidden="true">IV</div><h3>Condivisione</h3><p class="piccolo">Ogni scoperta passa di mano in mano.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sezione invito">
+<div class="stretto">
+<h2>Manca un luogo che ami</h2>
+<p>Sotto casa o a mille chilometri. Bastano due minuti per raccontarlo, al resto pensiamo noi.</p>
+<a class="bottone chiaro" href="racconta.html">Racconta un luogo</a>
+</div>
+</section>
+</main>
+
+<footer class="piede">
+<svg width="28" height="28" viewBox="0 0 40 40" fill="none" stroke="#4A3B2F" stroke-width="1" aria-hidden="true"><use href="#albero"/></svg>
+<div class="nome">PLETHORA</div>
+<p class="corsivo">Coltiva le tue diramazioni</p>
+<p class="piccolo">Ti manca qualcosa in questa guida? <a href="feedback.html">Diccelo in forma anonima</a></p>
+<nav aria-label="Piè di pagina">
+<a href="#mappa">La guida</a>
+<a href="racconta.html">Racconta un luogo</a>
+<a href="feedback.html">Cosa manca alla guida</a>
+<a id="instagram" href="#" hidden>Instagram ↗</a>
+</nav>
+</footer>
+
+<dialog id="racconto" class="racconto" aria-labelledby="r-nome">
+<button type="button" class="chiudi-x" data-chiudi aria-label="Chiudi il racconto"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#4A3B2F" stroke-width="1.2" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
+<div class="segno"><svg viewBox="0 0 40 40" fill="none" stroke="#4A3B2F" stroke-width="0.8" aria-hidden="true"><use href="#albero"/></svg></div>
+<div class="contenuto">
+<p class="etichetta" id="r-meta"></p>
+<h2 id="r-nome"></h2>
+<p class="testo" id="r-testo"></p>
+<dl class="dettagli" id="r-dettagli"></dl>
+<p class="corsivo autore" id="r-autore"></p>
+<div class="azioni">
+<button type="button" class="bottone" id="r-mappa">Vedi sulla mappa</button>
+<button type="button" class="bottone linea" data-chiudi>Chiudi</button>
+</div>
+</div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/comune.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="data/luoghi.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

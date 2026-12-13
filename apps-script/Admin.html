@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#F4EFE8;color:#4A3B2F;font:300 16px/1.6 'Jost','Helvetica Neue',Arial,sans-serif;overflow-wrap:anywhere}
+h1,h2,p{margin:0}
+h1,h2,.num,.nome,.marchio{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.15}
+button,input,select{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #4A3B2F;outline-offset:2px}
+.largo{max-width:1240px;margin:0 auto}
+header{border-bottom:1px solid #BDAF9E}
+header .largo{padding:16px 24px;display:flex;align-items:center;gap:14px}
+.marchio{font-size:20px;letter-spacing:.3em}
+.lab{display:block;font-size:11px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:#6E7A67}
+.targa{border:1px solid #6E7A67;padding:2px 8px}
+main{padding:40px 24px}
+h1{font-size:40px;margin:6px 0 28px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:32px}
+.riquadro{background:#FBF9F6;border:1px solid #EAE3D9}
+.kpi .riquadro{padding:18px 20px}
+.num{font-size:40px;margin-top:4px}
+.pillole{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.pillola{min-height:44px;padding:0 16px;border:1px solid #BDAF9E;border-radius:999px;background:#F4EFE8;font-size:14px}
+.pillola[aria-pressed=true]{background:#6E7A67;border-color:#6E7A67;color:#F4EFE8}
+.due{display:flex;gap:24px;align-items:flex-start}
+#lista{flex:1 1 380px;min-width:0}
+#dettaglio{flex:1.4 1 480px;min-width:0;padding:28px}
+.riga{display:flex;width:100%;gap:12px;align-items:flex-start;padding:16px 18px;border:0;border-bottom:1px solid #EAE3D9;background:none;text-align:left}
+.riga:hover,.riga[aria-current]{background:#EAE3D9}
+.riga>span:first-child{flex:1;min-width:0}
+.nome{display:block;font-size:20px}
+.dove{display:block;font-size:14px;color:#6E7A67}
+.stato{flex:none;border:1px solid;padding:3px 8px;font-size:11px;font-weight:400;letter-spacing:.15em;text-transform:uppercase}
+.vuoto{padding:24px 18px;color:#6E7A67}
+h2{font-size:32px;margin:4px 0}
+.testo{margin:18px 0;padding-left:16px;border-left:1px solid #BDAF9E;white-space:pre-line}
+.campi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin-bottom:20px;font-size:14px}
+.modifica{border-top:1px solid #EAE3D9;padding-top:20px}
+.campi label span{margin-bottom:6px}
+.f{width:100%;min-height:44px;border:1px solid #BDAF9E;background:#FBF9F6;padding:8px 12px;font-size:15px}
+.azioni{display:flex;flex-wrap:wrap;gap:10px}
+.azioni button{min-height:46px;padding:0 22px;border:1px solid #4A3B2F;background:none;font-size:12px;font-weight:400;letter-spacing:.2em;text-transform:uppercase}
+.azioni .primo{background:#6E7A67;border-color:#6E7A67;color:#F4EFE8}
+.azioni .terzo{border-color:transparent;text-decoration:underline;color:#6E7A67}
+button:disabled{opacity:.5;cursor:default}
+#avviso{margin:0 0 20px;padding:10px 14px;background:#EAE3D9}
+#feedback{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+#feedback .riquadro{padding:20px 22px}
+#feedback .letto{opacity:.6}
+#feedback p{margin-top:8px}
+#feedback button{margin-top:12px;min-height:36px;padding:0;border:0;border-bottom:1px solid #6E7A67;background:none;font-size:11px;font-weight:400;letter-spacing:.2em;text-transform:uppercase}
+@media (max-width:800px){main{padding:24px 16px}.due{flex-direction:column}#lista,#dettaglio{flex:none;width:100%}#dettaglio{padding:20px}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="largo"><span class="marchio">PLETHORA</span><span class="lab targa">Admin</span></div></header>
+<main><div class="largo">
+<p class="lab">Bentornato</p>
+<h1 id="titolo">Un momento</h1>
+<div class="kpi" id="kpi"></div>
+<div class="pillole" id="schede"></div>
+<p id="avviso" role="status" hidden></p>
+<div class="due" id="racconti"><div class="riquadro" id="lista"></div><div class="riquadro" id="dettaglio" hidden></div></div>
+<div id="feedback" hidden></div>
+</div></main>
+<script>
+(function () {
+  var TIPI = ['Caffè', 'Enoteca', 'Wine bar', 'Libreria', 'Parco', 'Giardino', 'Ristorante', 'Bottega', 'Borgo', 'Panorama', 'Dove dormire', 'Angolo segreto'];
+  var STATI = { 'Da leggere': ['Da leggere', '#8C735C'], 'Approvato': ['Pubblicato', '#6E7A67'], 'Scartato': ['Scartato', '#4A3B2F'] };
+  var $ = function (id) { return document.getElementById(id); };
+  var racconti = [], feedback = [], scheda = 'Da leggere', scelto = null;
+
+  function el(tag, classe, testo) {
+    var n = document.createElement(tag);
+    if (classe) n.className = classe;
+    if (testo != null) n.textContent = testo;
+    return n;
+  }
+  function riempi(n, figli) { n.replaceChildren.apply(n, figli); }
+  function avvisa(t) { $('avviso').textContent = t || ''; $('avviso').hidden = !t; }
+  function conta(s) { return racconti.filter(function (r) { return r.stato === s; }).length; }
+  function dove(r) { return [r.citta, r.nazione].filter(Boolean).join(', '); }
+  function server(fatto, errore) {
+    return google.script.run.withSuccessHandler(fatto).withFailureHandler(function (e) {
+      avvisa(e.message || 'Qualcosa non ha funzionato, riprova.');
+      if (errore) errore();
+    });
+  }
+
+  function disegna() {
+    var da = conta('Da leggere'), nuovi = feedback.filter(function (f) { return !f.letto; }).length;
+    $('titolo').textContent = da === 0 ? 'Hai letto tutto' : da === 1 ? '1 racconto ti aspetta' : da + ' racconti ti aspettano';
+    riempi($('kpi'), [['Da leggere', da], ['Nella guida', conta('Approvato')], ['Scartati', conta('Scartato')], ['Feedback nuovi', nuovi]].map(function (k) {
+      var d = el('div', 'riquadro'); d.append(el('p', 'lab', k[0]), el('p', 'num', k[1])); return d;
+    }));
+    riempi($('schede'), [['Da leggere', 'Da leggere (' + da + ')'], ['Approvato', 'Pubblicati'], ['Scartato', 'Scartati'], ['tutti', 'Tutti'], ['fb', 'Feedback (' + nuovi + ')']].map(function (s) {
+      var b = el('button', 'pillola', s[1]);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(scheda === s[0]));
+      b.onclick = function () { scheda = s[0]; avvisa(); disegna(); };
+      return b;
+    }));
+    $('racconti').hidden = scheda === 'fb';
+    $('feedback').hidden = scheda !== 'fb';
+    if (scheda === 'fb') disegnaFeedback(); else { disegnaLista(); disegnaDettaglio(); }
+  }
+
+  function disegnaLista() {
+    var vis = racconti.filter(function (r) { return scheda === 'tutti' || r.stato === scheda; });
+    riempi($('lista'), vis.length ? vis.map(function (r) {
+      var b = el('button', 'riga'), t = el('span'), s = el('span', 'stato', STATI[r.stato][0]);
+      b.type = 'button';
+      if (r.id === scelto) b.setAttribute('aria-current', 'true');
+      t.append(el('span', 'nome', r.nome), el('span', 'dove', [dove(r), r.data].filter(Boolean).join(' · ')));
+      s.style.color = STATI[r.stato][1];
+      b.append(t, s);
+      b.onclick = function () {
+        scelto = r.id; avvisa(); disegna();
+        if (window.innerWidth <= 800) $('dettaglio').scrollIntoView();
+      };
+      return b;
+    }) : [el('p', 'vuoto', 'Niente qui. Tutto letto.')]);
+  }
+
+  function campo(nome, controllo) {
+    var l = el('label'); controllo.className = 'f'; l.append(el('span', 'lab', nome), controllo); return l;
+  }
+  function testo(valore) { var i = el('input'); i.value = valore == null ? '' : valore; return i; }
+
+  function disegnaDettaglio() {
+    var r = racconti.find(function (x) { return x.id === scelto; }), box = $('dettaglio');
+    box.hidden = !r;
+    if (!r) return;
+    var info = el('div', 'campi');
+    [['Consiglio', r.consiglio], ['Tempo', r.tempo], ['Periodo migliore', r.periodo], ['Consenso', r.consenso || 'Non dato']].forEach(function (c) {
+      var d = el('div'); d.append(el('p', 'lab', c[0]), el('p', '', c[1] === true ? 'Sì' : c[1] === false ? 'No' : c[1] || '-')); info.append(d);
+    });
+    var tipo = el('select');
+    [''].concat(TIPI, r.tipo && TIPI.indexOf(r.tipo) === -1 ? [r.tipo] : []).forEach(function (t) {
+      var o = el('option', '', t || 'Scegli'); o.value = t; tipo.append(o);
+    });
+    tipo.value = r.tipo || '';
+    var quartiere = testo(r.quartiere), lat = testo(r.lat), lng = testo(r.lng);
+    lat.placeholder = lng.placeholder = 'Automatica';
+    var modifica = el('div', 'campi modifica');
+    modifica.append(campo('Tipo di luogo', tipo), campo('Quartiere o zona', quartiere), campo('Latitudine', lat), campo('Longitudine', lng));
+
+    var azioni = el('div', 'azioni');
+    [[r.stato === 'Approvato' ? 'Aggiorna la scheda' : 'Approva e pubblica', 'Approvato', 'primo'], ['Scarta', 'Scartato', ''], ['Rimetti da leggere', 'Da leggere', 'terzo']].forEach(function (a) {
+      if (a[1] === r.stato && a[1] !== 'Approvato') return;
+      var b = el('button', a[2], a[0]);
+      b.type = 'button';
+      b.onclick = function () {
+        if (a[1] === 'Approvato' && !tipo.value) { avvisa('Scegli prima il tipo di luogo.'); tipo.focus(); return; }
+        var blocca = function (si) { azioni.querySelectorAll('button').forEach(function (x) { x.disabled = si; }); };
+        blocca(true);
+        avvisa('Un momento.');
+        server(function (esito) {
+          Object.assign(r, esito.racconto);
+          disegna();
+          avvisa(esito.messaggio);
+        }, function () { blocca(false); }).salvaRacconto(r.id, { stato: a[1], tipo: tipo.value, quartiere: quartiere.value, lat: lat.value, lng: lng.value });
+      };
+      azioni.append(b);
+    });
+    riempi(box, [
+      el('p', 'lab', [dove(r), STATI[r.stato][0]].filter(Boolean).join(' · ')), el('h2', '', r.nome),
+      el('p', 'dove', [r.indirizzo, 'inviato il ' + r.data + ' da ' + (r.firma || 'Anonimo')].filter(Boolean).join(' · ')),
+      el('p', 'testo', r.testo), info, modifica, azioni]);
+  }
+
+  function disegnaFeedback() {
+    riempi($('feedback'), feedback.length ? feedback.map(function (f) {
+      var d = el('div', 'riquadro' + (f.letto ? ' letto' : '')), b = el('button', '', f.letto ? 'Segna come nuovo' : 'Segna come letto');
+      b.type = 'button';
+      b.onclick = function () {
+        b.disabled = true;
+        server(function () { f.letto = f.letto ? '' : 'Sì'; avvisa(); disegna(); }, function () { b.disabled = false; }).segnaFeedback(f.id, !f.letto);
+      };
+      d.append(el('p', 'lab', [f.tema || 'Idea', f.data].filter(Boolean).join(' · ')), el('p', '', f.testo));
+      if (f.destinazione) d.append(el('p', 'dove', 'Destinazione: ' + f.destinazione));
+      d.append(b);
+      return d;
+    }) : [el('p', 'vuoto', 'Ancora nessun feedback.')]);
+  }
+
+  server(function (d) {
+    racconti = d.racconti; feedback = d.feedback;
+    var primo = racconti.find(function (r) { return r.stato === 'Da leggere'; });
+    scelto = primo ? primo.id : null;
+    disegna();
+  }, function () { $('titolo').textContent = 'Non riesco a leggere il foglio'; }).elenco();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Racconta un luogo · PLETHORA</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=Jost:wght@300;400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4EFE8}
+a{color:#6E7A67}a:hover{color:#4A3B2F}
+.f{width:100%;box-sizing:border-box;border:1px solid #BDAF9E;background:#F4EFE8;padding:14px 16px;font:300 16px 'Jost',sans-serif;color:#4A3B2F;border-radius:0}
+.f:focus{outline:2px solid #6E7A67;outline-offset:1px}
+.lab{display:block;margin-bottom:8px;font-size:12px;font-weight:400;letter-spacing:0.2em;text-transform:uppercase}
+.emo{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media (max-width:700px){.sec{padding:60px 16px!important}.h1{font-size:40px!important}.card-f{padding:28px 18px!important}.moods{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.moods button{min-height:56px!important;padding:8px 10px!important;gap:8px!important;font-size:14px!important}.emo{max-height:224px!important}}
+</style>
+</helmet>
+<div style="font-family:'Jost','Helvetica Neue',Arial,sans-serif;font-weight:300;font-size:18px;line-height:1.7;color:#4A3B2F;background:#F4EFE8">
+
+<header style="border-bottom:1px solid #BDAF9E">
+<div style="max-width:1160px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+<a href="Main.dc.html" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:#4A3B2F">
+<svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="#4A3B2F" stroke-width="1" aria-hidden="true"><circle cx="20" cy="20" r="18.5"></circle><path d="M20 33V14M20 22l-6-5M20 19l6-5M20 26l-8-4M20 25l7-3M14 17l-2-4M26 14l2-4"></path></svg>
+<span style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:22px;letter-spacing:0.3em">PLETHORA</span>
+</a>
+<a href="Main.dc.html" style="font-size:13px;font-weight:400;letter-spacing:0.16em;text-transform:uppercase;color:#4A3B2F;text-decoration:none">Torna alla guida</a>
+</div>
+</header>
+
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<section class="sec" style="padding:120px 24px;text-align:center">
+<div style="max-width:680px;margin:0 auto">
+<p style="margin:0 0 16px;font-size:12px;font-weight:400;letter-spacing:0.25em;text-transform:uppercase;color:#6E7A67">Ricevuto</p>
+<h1 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:48px;line-height:1.15">Grazie, il tuo racconto è arrivato</h1>
+<p style="margin:20px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:24px;line-height:1.4">Lo leggiamo con calma, come è giusto. Se è nello spirito della guida, presto lo trovi sulla mappa.</p>
+<a href="Main.dc.html" style="display:inline-block;margin-top:36px;padding:14px 30px;border:1px solid #4A3B2F;color:#4A3B2F;text-decoration:none;font-size:12px;font-weight:400;letter-spacing:0.2em;text-transform:uppercase">Torna alla guida</a>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{editing}}" hint-placeholder-val="{{ true }}">
+<section class="sec" style="padding:88px 24px 60px">
+<div style="max-width:680px;margin:0 auto">
+<p style="margin:0 0 20px;font-size:12px;font-weight:400;letter-spacing:0.25em;text-transform:uppercase;color:#6E7A67">Simple things · Racconta un luogo</p>
+<h1 class="h1" style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:54px;line-height:1.15">Racconta la tua esperienza</h1>
+<p style="margin:20px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:25px;line-height:1.4">Il bar sotto casa o un villaggio visto in viaggio. Raccontacelo e diventa una tappa della guida.</p>
+</div>
+</section>
+
+<section class="sec" style="padding:60px 24px;background:#EAE3D9">
+<div style="max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px">
+<div><div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;color:#6E7A67">I</div><h3 style="margin:4px 0 6px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:24px">Scegli il luogo</h3><p style="margin:0;font-size:16px">Vicino o lontano. Conta che lì tu abbia vissuto le cose con più attenzione.</p></div>
+<div><div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;color:#6E7A67">II</div><h3 style="margin:4px 0 6px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:24px">Raccontalo</h3><p style="margin:0;font-size:16px">Non serve scrivere bene. Ci interessa cosa hai sentito.</p></div>
+<div><div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;color:#6E7A67">III</div><h3 style="margin:4px 0 6px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:24px">Entra nella guida</h3><p style="margin:0;font-size:16px">Leggiamo ogni racconto e pubblichiamo quelli nello spirito di PLETHORA.</p></div>
+</div>
+</section>
+
+<section class="sec" style="padding:88px 24px">
+<div class="card-f" style="max-width:680px;margin:0 auto;background:#FBF9F6;border:1px solid #EAE3D9;padding:40px 32px;display:flex;flex-direction:column;gap:26px">
+<div><label class="lab" for="n">Come si chiama</label><input id="n" class="f" placeholder="Es. un piccolo bar in una via secondaria"></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px">
+<div><label class="lab" for="c">Città o paese</label><input id="c" class="f" placeholder="Es. Montpellier"></div>
+<div><label class="lab" for="na">Nazione</label><input id="na" class="f" placeholder="Es. Francia"></div>
+</div>
+<div><label class="lab" for="z">Indirizzo o zona</label><input id="z" class="f" placeholder="Via, quartiere o sentiero"></div>
+<div><label class="lab" for="s">Raccontaci com'è andata</label><textarea id="s" class="f" rows="6" placeholder="Es. un caffè bevuto piano e un libro aperto sul tavolino, mentre la via intorno quasi non passa nessuno. Cosa hai sentito lì, perché te lo porti dietro."></textarea></div>
+<fieldset style="border:0;margin:0;padding:0">
+
+
+
+</fieldset>
+<div>
+
+<div style="max-width:300px;background:#FBF9F6;border:1px solid #EAE3D9">
+
+
+
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px">
+<div><label class="lab" for="t">Quanto tempo dedicargli</label><select id="t" class="f"><option>Il tempo di un caffè</option><option>Qualche ora</option><option>Una giornata intera</option><option>Un weekend o più</option></select></div>
+<div><label class="lab" for="p">Il periodo migliore</label><input id="p" class="f" placeholder="Es. le mattine d'autunno"></div>
+</div>
+<div><label class="lab" for="k">Il consiglio segreto</label><input id="k" class="f" placeholder="Cosa ordinare, dove sedersi, cosa non perdere"></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px">
+<div><label class="lab" for="f">Come vuoi firmarti</label><input id="f" class="f" placeholder="Nome o iniziali"></div>
+<div><label class="lab" for="e">Email, non la pubblichiamo</label><input id="e" type="email" class="f"></div>
+</div>
+<label style="display:flex;gap:12px;align-items:flex-start;font-size:15px"><input type="checkbox" style="width:18px;height:18px;margin-top:4px;accent-color:#6E7A67">Acconsento alla pubblicazione del mio racconto nella guida di PLETHORA.</label>
+<button type="button" onClick="{{send}}" style="align-self:flex-start;min-height:48px;padding:14px 30px;border:0;background:#6E7A67;color:#F4EFE8;font:400 12px Jost,sans-serif;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;border-radius:0">Aggiungi il mio luogo alla mappa</button>
+</div>
+</section>
+</sc-if>
+
+
+
+<footer style="border-top:1px solid #BDAF9E;padding:40px 24px;text-align:center">
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:18px;letter-spacing:0.3em">PLETHORA</div>
+<p style="margin:4px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:19px">Coltiva le tue diramazioni</p>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3400}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { kind: null, leaf: null, sent: false, mood: null, custom: '' }; }
+  renderVals() {
+    
+    return {
+      sent: this.state.sent,
+      editing: !this.state.sent,
+      send: () => this.setState({ sent: true }),
+    };
+  }
+}
+</script>
+</body>
+</html>
