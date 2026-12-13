@@ -43,8 +43,9 @@
 </section>
 
 <section class="sezione">
-<div class="stretto" data-modulo="tallyFeedback" data-titolo="Cosa manca alla guida">
-<form id="modulo" class="modulo">
+<div class="stretto">
+<form id="modulo" class="modulo" data-modulo="feedback">
+<div class="trappola" aria-hidden="true"><label for="sito">Lascia vuoto questo campo</label><input id="sito" name="sito" tabindex="-1" autocomplete="off"></div>
 <fieldset>
 <legend>Di cosa si tratta</legend>
 <div class="pillole">
@@ -57,8 +58,8 @@
 </div>
 <p style="margin-top:10px;font-size:14px;color:var(--salvia)">Puoi sceglierne più di uno, oppure nessuno.</p>
 </fieldset>
-<div class="campo"><label for="m">Cosa vorresti che ci fosse</label><textarea id="m" rows="7" required placeholder="Es. vorrei poter salvare i luoghi preferiti, o trovare itinerari di un weekend già pronti."></textarea></div>
-<div class="campo"><label for="w">Una destinazione che ti piacerebbe vedere nella guida</label><input id="w" placeholder="Facoltativo. Es. Lisbona, le Langhe, il Giappone"></div>
+<div class="campo"><label for="m">Cosa vorresti che ci fosse</label><textarea id="m" name="testo" maxlength="5000" rows="7" required placeholder="Es. vorrei poter salvare i luoghi preferiti, o trovare itinerari di un weekend già pronti."></textarea></div>
+<div class="campo"><label for="w">Una destinazione che ti piacerebbe vedere nella guida</label><input id="w" name="destinazione" maxlength="200" placeholder="Facoltativo. Es. Lisbona, le Langhe, il Giappone"></div>
 <button type="submit" class="bottone">Invia in forma anonima</button>
 <p id="avviso" class="avviso" role="alert" hidden></p>
 </form>

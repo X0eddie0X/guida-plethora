@@ -1,43 +1,39 @@
 /**
  * PLETHORA · La guida
- * Legge i fogli riempiti da Tally, dà ai lettori i luoghi approvati (JSON)
+ * Riceve i moduli del sito e li scrive nel foglio, dà ai lettori i luoghi approvati (JSON)
  * e a chi amministra la dashboard (indirizzo privato + ?admin=1).
  * Istruzioni: GUIDA-PUBBLICAZIONE.md
  */
 const FOGLIO_RACCONTI = 'Racconti';
 const FOGLIO_FEEDBACK = 'Feedback';
 
-// Campo interno → titoli di colonna accettati. Il primo è quello usato per creare la colonna.
+// Campo interno → titolo della colonna nel foglio. L'ordine delle colonne si può cambiare, i titoli no.
 const COL_RACCONTI = {
-  data: ['Data', 'Submitted at', 'Created at'],
-  nome: ['Nome del luogo', 'Come si chiama'],
-  citta: ['Città', 'Città o paese'],
-  nazione: ['Nazione'],
-  indirizzo: ['Indirizzo o zona'],
-  testo: ['Racconto', "Raccontaci com'è andata"],
-  tempo: ['Tempo da dedicargli', 'Quanto tempo dedicargli'],
-  periodo: ['Periodo migliore', 'Il periodo migliore'],
-  consiglio: ['Consiglio segreto', 'Il consiglio segreto'],
-  firma: ['Firma', 'Come vuoi firmarti'],
-  consenso: ['Consenso'],
-  stato: ['Stato'],
-  tipo: ['Tipo di luogo'],
-  quartiere: ['Quartiere'],
-  lat: ['Lat'],
-  lng: ['Lng'],
-  riassunto: ['Riassunto'],
-  info: ['Da sapere'],
-  chiavi: ['Parole chiave'],
-  id: ['Id PLETHORA']
+  data: 'Data', nome: 'Nome del luogo', citta: 'Città', nazione: 'Nazione', indirizzo: 'Indirizzo o zona',
+  testo: 'Racconto', tempo: 'Tempo da dedicargli', periodo: 'Periodo migliore', consiglio: 'Consiglio segreto',
+  firma: 'Firma', consenso: 'Consenso', stato: 'Stato', tipo: 'Tipo di luogo', quartiere: 'Quartiere',
+  lat: 'Lat', lng: 'Lng', riassunto: 'Riassunto', info: 'Da sapere', chiavi: 'Parole chiave', id: 'Id PLETHORA'
 };
+// L'email sta a parte: si scrive nel foglio ma non si legge mai, né per il sito né per la dashboard.
+const COL_RACCONTI_EMAIL = Object.assign({}, COL_RACCONTI, { email: 'Email (privata)' });
 const COL_FEEDBACK = {
-  data: ['Data', 'Submitted at', 'Created at'],
-  tema: ['Di cosa si tratta'],
-  testo: ['Cosa vorresti che ci fosse'],
-  destinazione: ['Destinazione', 'Una destinazione che ti piacerebbe vedere nella guida'],
-  letto: ['Letto'],
-  id: ['Id PLETHORA']
+  data: 'Data', tema: 'Di cosa si tratta', testo: 'Cosa vorresti che ci fosse', destinazione: 'Destinazione',
+  letto: 'Letto', id: 'Id PLETHORA'
 };
+// Moduli del sito: foglio, campi accettati con lunghezza massima, campi obbligatori.
+const MODULI = {
+  racconto: {
+    foglio: FOGLIO_RACCONTI, colonne: COL_RACCONTI_EMAIL,
+    campi: { nome: 120, citta: 80, nazione: 80, indirizzo: 200, testo: 5000, tempo: 60, periodo: 120, consiglio: 500, firma: 60, email: 200, consenso: 5 },
+    obbligatori: ['nome', 'citta', 'nazione', 'indirizzo', 'testo', 'consenso']
+  },
+  feedback: {
+    foglio: FOGLIO_FEEDBACK, colonne: COL_FEEDBACK,
+    campi: { tema: 200, testo: 5000, destinazione: 200 },
+    obbligatori: ['testo']
+  }
+};
+const MASSIMO_INVII = 30; // ogni 10 minuti, in tutto
 const STATI = ['Da leggere', 'Approvato', 'Scartato'];
 
 /* ---------- Pagine ---------- */
@@ -51,6 +47,65 @@ function doGet(e) {
   }
   return ContentService.createTextOutput(JSON.stringify(luoghiPubblici_()))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+/** Riceve un modulo del sito. Il racconto entra sempre come "Da leggere". */
+function doPost(e) {
+  let esito;
+  try { esito = ricevi_(JSON.parse(e.postData.contents)); }
+  catch (err) {
+    console.error(err);
+    esito = { ok: false, errore: 'Qualcosa non ha funzionato. Il testo è ancora qui: riprova tra poco.' };
+  }
+  return ContentService.createTextOutput(JSON.stringify(esito)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function ricevi_(dati) {
+  if (dati.sito) return { ok: true }; // campo nascosto: lo riempiono solo i programmi automatici
+  const m = Object.prototype.hasOwnProperty.call(MODULI, dati.modulo) && MODULI[dati.modulo];
+  if (!m) throw new Error('Modulo sconosciuto.');
+  const racconto = m.foglio === FOGLIO_RACCONTI;
+  const valori = {};
+  Object.keys(m.campi).forEach(function (k) {
+    valori[k] = (typeof dati[k] === 'string' ? dati[k] : '').trim().slice(0, m.campi[k]);
+  });
+  if (m.obbligatori.some(function (k) { return !valori[k]; })) {
+    return { ok: false, errore: 'Manca qualcosa: controlla i campi e riprova.' };
+  }
+  const posto = racconto ? { lat: coordinata_(dati.lat, 90), lng: coordinata_(dati.lng, 180) } : {};
+  if (racconto && (posto.lat === '' || posto.lng === '')) {
+    return { ok: false, errore: 'Cerca la via con Trova e scegli il posto dalla lista.' };
+  }
+  const id = /^p-[a-z0-9]{8,30}$/.test(dati.id) ? dati.id : nuovoId_();
+
+  return conBlocco_(function () {
+    const t = leggi_(m.foglio, racconto ? COL_RACCONTI : COL_FEEDBACK);
+    if (t.righe.some(function (r) { return String(r.id) === id; })) return { ok: true }; // già arrivato
+    const cache = CacheService.getScriptCache();
+    const invii = Number(cache.get('invii') || 0);
+    if (invii >= MASSIMO_INVII) return { ok: false, errore: 'Stanno arrivando molti messaggi. Il testo è ancora qui: riprova tra qualche minuto.' };
+    cache.put('invii', String(invii + 1), 600);
+
+    if (racconto && dati.circa) precisa_(posto, valori);
+    const col = colonne_(t.foglio, m.colonne, true);
+    const riga = new Array(t.foglio.getLastColumn()).fill('');
+    // L'apostrofo fa trattare tutto come testo: nessuna formula e nessuna data inventata dal foglio.
+    Object.keys(valori).forEach(function (k) { if (valori[k]) riga[col[k] - 1] = "'" + valori[k]; });
+    Object.keys(posto).forEach(function (k) { riga[col[k] - 1] = posto[k]; });
+    riga[col.data - 1] = new Date();
+    riga[col.id - 1] = id;
+    if (racconto) riga[col.stato - 1] = 'Da leggere';
+    t.foglio.getRange(t.foglio.getLastRow() + 1, 1, 1, riga.length).setValues([riga]);
+    return { ok: true };
+  });
+}
+
+// OpenStreetMap conosce la via ma non il civico: si prova con Google, se cade vicino (circa 3 km).
+function precisa_(posto, valori) {
+  try {
+    const p = coordinate_({ indirizzo: valori.indirizzo, citta: valori.citta, nazione: valori.nazione });
+    if (p && Math.abs(p.lat - posto.lat) < 0.03 && Math.abs(p.lng - posto.lng) < 0.04) { posto.lat = p.lat; posto.lng = p.lng; }
+  } catch (err) { console.warn(err); }
 }
 
 // Solo campi pubblici: l'email non viene mai nemmeno letta.
@@ -136,7 +191,7 @@ function segnaFeedback(id, letto) {
 /** Crea fogli e colonne mancanti e carica i 15 luoghi della redazione. Si può rilanciare senza doppioni. */
 function prepara() {
   const ss = SpreadsheetApp.getActive();
-  [[FOGLIO_RACCONTI, COL_RACCONTI], [FOGLIO_FEEDBACK, COL_FEEDBACK]].forEach(function (f) {
+  [[FOGLIO_RACCONTI, COL_RACCONTI_EMAIL], [FOGLIO_FEEDBACK, COL_FEEDBACK]].forEach(function (f) {
     if (!ss.getSheetByName(f[0])) ss.insertSheet(f[0]);
     colonne_(ss.getSheetByName(f[0]), f[1], true);
   });
@@ -182,12 +237,9 @@ function colonne_(foglio, schema, crea) {
   const col = {};
   let ultima = larghezza;
   Object.keys(schema).forEach(function (k) {
-    const nomi = schema[k].map(norm_);
-    let i = titoli.findIndex(function (t) { return nomi.indexOf(t) !== -1; });
-    // Tally può allungare il titolo delle caselle: "Consenso (Acconsento...)".
-    if (i === -1 && k === 'consenso') i = titoli.findIndex(function (t) { return t.indexOf('consenso') === 0; });
+    const i = titoli.indexOf(norm_(schema[k]));
     if (i !== -1) col[k] = i + 1;
-    else if (crea) { col[k] = ++ultima; foglio.getRange(1, ultima).setValue(schema[k][0]); }
+    else if (crea) { col[k] = ++ultima; foglio.getRange(1, ultima).setValue(schema[k]); }
   });
   return col;
 }
@@ -214,11 +266,13 @@ function assegnaId_(nome, schema) {
     if (!t.col.id) throw new Error('Nel foglio "' + nome + '" mancano delle colonne: lancia la funzione prepara.');
     t.righe.forEach(function (r) {
       if (!r.id && (r.nome || r.testo || r.tema || r.destinazione)) {
-        t.foglio.getRange(r._riga, t.col.id).setValue('p-' + Utilities.getUuid().slice(0, 8));
+        t.foglio.getRange(r._riga, t.col.id).setValue(nuovoId_());
       }
     });
   });
 }
+
+function nuovoId_() { return 'p-' + Utilities.getUuid().replace(/-/g, '').slice(0, 12); }
 
 function trova_(t, id) {
   const r = t.righe.find(function (x) { return String(x.id) === String(id); });

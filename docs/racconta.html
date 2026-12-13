@@ -50,25 +50,33 @@
 </section>
 
 <section class="sezione">
-<div class="stretto" data-modulo="tallyRacconto" data-titolo="Racconta un luogo">
-<form id="modulo" class="modulo">
-<div class="campo"><label for="n">Come si chiama</label><input id="n" placeholder="Es. un piccolo bar in una via secondaria" required></div>
+<div class="stretto">
+<form id="modulo" class="modulo" data-modulo="racconto">
+<div class="trappola" aria-hidden="true"><label for="sito">Lascia vuoto questo campo</label><input id="sito" name="sito" tabindex="-1" autocomplete="off"></div>
+<div class="campo"><label for="n">Come si chiama</label><input id="n" name="nome" maxlength="120" placeholder="Es. un piccolo bar in una via secondaria" required></div>
 <div class="due">
-<div class="campo"><label for="c">Città o paese</label><input id="c" placeholder="Es. Montpellier" required></div>
-<div class="campo"><label for="na">Nazione</label><input id="na" placeholder="Es. Francia" required></div>
+<div class="campo"><label for="c">Città o paese</label><input id="c" name="citta" maxlength="80" placeholder="Es. Montpellier" required></div>
+<div class="campo"><label for="na">Nazione</label><input id="na" name="nazione" maxlength="80" placeholder="Es. Francia" required></div>
 </div>
-<div class="campo"><label for="z">Indirizzo o zona</label><input id="z" placeholder="Via, quartiere o sentiero" required></div>
-<div class="campo"><label for="s">Raccontaci com'è andata</label><textarea id="s" rows="6" required placeholder="Es. un caffè bevuto piano e un libro aperto sul tavolino, mentre la via intorno quasi non passa nessuno. Cosa hai sentito lì, perché te lo porti dietro."></textarea></div>
+<div class="campo">
+<label for="z">Indirizzo</label>
+<div class="cerca-via"><input id="z" name="indirizzo" maxlength="200" placeholder="Es. Via dei Banchi Vecchi 14" required autocomplete="off" aria-describedby="via-esito via-nota"><button type="button" id="trova" class="bottone linea">Trova</button></div>
+<p id="via-esito" class="via-esito" role="status"></p>
+<ul id="vie" class="vie" hidden></ul>
+<p id="via-nota" class="via-nota">La via deve esistere sulla mappa: scrivila, premi Trova e scegli il posto. La ricerca usa <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
+<input type="hidden" id="lat" name="lat"><input type="hidden" id="lng" name="lng"><input type="hidden" id="circa" name="circa">
+</div>
+<div class="campo"><label for="s">Raccontaci com'è andata</label><textarea id="s" name="testo" maxlength="5000" rows="6" required placeholder="Es. un caffè bevuto piano e un libro aperto sul tavolino, mentre la via intorno quasi non passa nessuno. Cosa hai sentito lì, perché te lo porti dietro."></textarea></div>
 <div class="due">
-<div class="campo"><label for="t">Quanto tempo dedicargli</label><select id="t"><option>Il tempo di un caffè</option><option>Qualche ora</option><option>Una giornata intera</option><option>Un weekend o più</option></select></div>
-<div class="campo"><label for="p">Il periodo migliore</label><input id="p" placeholder="Es. le mattine d'autunno"></div>
+<div class="campo"><label for="t">Quanto tempo dedicargli</label><select id="t" name="tempo"><option>Il tempo di un caffè</option><option>Qualche ora</option><option>Una giornata intera</option><option>Un weekend o più</option></select></div>
+<div class="campo"><label for="p">Il periodo migliore</label><input id="p" name="periodo" maxlength="120" placeholder="Es. le mattine d'autunno"></div>
 </div>
-<div class="campo"><label for="k">Il consiglio segreto</label><input id="k" placeholder="Cosa ordinare, dove sedersi, cosa non perdere"></div>
+<div class="campo"><label for="k">Il consiglio segreto</label><input id="k" name="consiglio" maxlength="500" placeholder="Cosa ordinare, dove sedersi, cosa non perdere"></div>
 <div class="due">
-<div class="campo"><label for="f">Come vuoi firmarti</label><input id="f" placeholder="Nome o iniziali"></div>
-<div class="campo"><label for="e">Email, non la pubblichiamo</label><input id="e" placeholder="" type="email" autocomplete="email"></div>
+<div class="campo"><label for="f">Come vuoi firmarti</label><input id="f" name="firma" maxlength="60" placeholder="Nome o iniziali"></div>
+<div class="campo"><label for="e">Email, non la pubblichiamo</label><input id="e" name="email" maxlength="200" placeholder="" type="email" autocomplete="email"></div>
 </div>
-<label class="consenso"><input type="checkbox" required>Acconsento alla pubblicazione del mio racconto nella guida di PLETHORA.</label>
+<label class="consenso"><input type="checkbox" name="consenso" value="Sì" required>Acconsento alla pubblicazione del mio racconto nella guida di PLETHORA.</label>
 <button type="submit" class="bottone">Aggiungi il mio luogo alla mappa</button>
 <p id="avviso" class="avviso" role="alert" hidden></p>
 </form>
@@ -84,6 +92,7 @@
 </footer>
 
 <script src="js/config.js"></script>
+<script src="js/posizione.js"></script>
 <script src="js/modulo.js"></script>
 </body>
 </html>

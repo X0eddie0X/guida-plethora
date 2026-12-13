@@ -189,8 +189,8 @@ button{cursor:pointer}
 .consenso input{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:var(--salvia)}
 .modulo .bottone{align-self:flex-start}
 .avviso{padding:14px 18px;background:var(--crema);font-size:16px}
-.tally{display:block;width:100%;min-height:480px;border:0}
-.riquadro-tally{background:var(--bianco);border:1px solid var(--crema);padding:32px}
+.trappola{position:absolute;left:-9999px}
+.bottone:disabled{opacity:.55;cursor:default}
 .grazie{padding:120px 24px;text-align:center}
 .grazie h1{margin-top:16px;font-size:48px}
 .grazie h1:focus{outline:0}
@@ -212,7 +212,7 @@ button{cursor:pointer}
   .menu a{padding:14px 0;border-bottom:1px solid var(--crema)}
   .racconto .contenuto{padding:28px 20px 32px}
   .racconto h2{font-size:34px}
-  .modulo,.riquadro-tally{padding:28px 18px}
+  .modulo{padding:28px 18px}
   .ricerca button{padding:0 18px}
 
 }
@@ -223,3 +223,13 @@ button{cursor:pointer}
 .torna{font-size:13px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--marrone);text-decoration:none}
 .tre h2{margin:6px 0;font-size:24px}
 @media (max-width:760px){.torna{font-size:12px;letter-spacing:.08em;text-align:right}}
+.cerca-via{display:flex;gap:10px}
+.cerca-via input{flex:1;min-width:0}
+.cerca-via .bottone{padding:0 20px}
+.via-esito{font-size:15px}
+.via-esito:not(:empty){margin-top:10px}
+.via-nota{margin-top:8px;font-size:14px;line-height:1.5}
+.vie{list-style:none;margin:8px 0 0;padding:0;border:1px solid var(--sabbia)}
+.vie li+li{border-top:1px solid var(--crema)}
+.vie button{display:block;width:100%;min-height:48px;padding:10px 16px;border:0;background:var(--carta);text-align:left;font-size:16px;font-weight:300;line-height:1.4}
+.vie button:hover,.vie button:focus-visible{background:var(--crema)}

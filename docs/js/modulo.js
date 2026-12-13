@@ -1,9 +1,13 @@
-// Pagine con modulo. Se in config.js c'è il codice Tally si mostra il modulo Tally,
-// altrimenti quello disegnato nella pagina, che non invia nulla e lo dice.
+// Moduli "Racconta un luogo" e "Cosa manca alla guida": inviano ad Apps Script, che scrive nel foglio.
 (function () {
-  var area = document.querySelector('[data-modulo]');
   var form = document.getElementById('modulo');
-  var codice = window.PLETHORA[area.dataset.modulo];
+  var avviso = document.getElementById('avviso');
+  var bottone = form.querySelector('[type=submit]');
+  var endpoint = window.PLETHORA.endpoint;
+  // Resta uguale se si riprova: lo script riconosce i doppi invii.
+  var id = 'p-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+
+  function avvisa(testo) { avviso.textContent = testo; avviso.hidden = !testo; }
 
   function ringrazia() {
     document.getElementById('scrivi').hidden = true;
@@ -19,37 +23,30 @@
     });
   });
 
-  if (!codice) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var avviso = document.getElementById('avviso');
-      avviso.textContent = 'Il modulo non è ancora collegato: il testo non è stato inviato. Resta scritto qui, puoi copiarlo e tornare presto.';
-      avviso.hidden = false;
-    });
-    return;
-  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!endpoint) {
+      avvisa('Il modulo non è ancora collegato: il testo non è stato inviato. Resta scritto qui, puoi copiarlo e tornare presto.');
+      return;
+    }
+    var dati = { modulo: form.dataset.modulo, id: id };
+    new FormData(form).forEach(function (valore, nome) { dati[nome] = valore; });
+    var temi = form.querySelectorAll('.pillola[aria-pressed=true]');
+    if (temi.length) dati.tema = Array.from(temi, function (p) { return p.textContent; }).join(', ');
 
-  var base = 'https://tally.so/embed/' + encodeURIComponent(codice);
-  var riquadro = document.createElement('div');
-  riquadro.className = 'riquadro-tally';
-  var cornice = document.createElement('iframe');
-  cornice.className = 'tally';
-  cornice.title = area.dataset.titolo;
-  cornice.setAttribute('data-tally-src', base + '?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1');
-  riquadro.appendChild(cornice);
-  form.replaceWith(riquadro);
-
-  window.addEventListener('message', function (e) {
-    if (e.source === cornice.contentWindow && typeof e.data === 'string' && e.data.indexOf('Tally.FormSubmitted') !== -1) ringrazia();
+    bottone.disabled = true;
+    avvisa('Un momento, stiamo inviando.');
+    // Senza intestazioni: Apps Script non accetta le richieste "preflight" del browser.
+    fetch(endpoint, { method: 'POST', body: JSON.stringify(dati) })
+      .then(function (r) { return r.json(); })
+      .then(function (esito) {
+        if (esito.ok) { ringrazia(); return; }
+        bottone.disabled = false;
+        avvisa(esito.errore || 'Qualcosa non ha funzionato. Il testo è ancora qui: riprova tra poco.');
+      })
+      .catch(function () {
+        bottone.disabled = false;
+        avvisa('L\'invio non è riuscito. Il testo è ancora qui: controlla la connessione e riprova.');
+      });
   });
-
-  var s = document.createElement('script');
-  s.src = 'https://tally.so/widgets/embed.js';
-  s.onload = function () { window.Tally.loadEmbeds(); };
-  s.onerror = function () {
-    // Se lo script è bloccato resta un modulo con altezza fissa.
-    cornice.src = base + '?alignLeft=1&hideTitle=1&transparentBackground=1';
-    cornice.style.height = '1100px';
-  };
-  document.body.appendChild(s);
 })();

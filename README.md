@@ -10,8 +10,8 @@ Segui `GUIDA-PUBBLICAZIONE.md`.
 
 ## Struttura
 - `docs/` — il sito da pubblicare: home con mappa, ricerca e racconti, `racconta.html`, `feedback.html`
-- `docs/js/config.js` — i collegamenti da compilare (Tally, Apps Script, Instagram)
+- `docs/js/config.js` — i collegamenti da compilare (Apps Script, Instagram)
 - `data/luoghi.json` — i 15 luoghi iniziali. Dopo una modifica lancia `python3 scripts/aggiorna-dati.py`
-- `apps-script/` — dashboard admin e dati approvati, da incollare nel foglio Google
+- `apps-script/` — ricezione dei moduli, dashboard admin e dati approvati, da incollare nel foglio Google
 - `design/` — il design fatto su Claude Design (riferimento, non si pubblica)
 - `CLAUDE.md` — istruzioni del progetto per Claude Code

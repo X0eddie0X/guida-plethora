@@ -11,8 +11,8 @@ Una guida collaborativa di luoghi "da vivere con calma" (caffè, enoteche, libre
 ## Architettura scelta (tutta gratuita)
 1. **Sito pubblico statico**: HTML, CSS e JS semplici (niente framework obbligatorio), pubblicato su **GitHub Pages**.
 2. **Mappa vera**: Leaflet + tile di OpenStreetMap. Mostra solo i luoghi approvati, ricerca per città.
-3. **Moduli**: due moduli **Tally** (piano free): "Racconta un luogo" e "Cosa manca alla guida" (anonimo, senza nome né email). Incorporati nel sito.
-4. **Archivio**: Tally → **Google Sheets** (integrazione gratuita). Un foglio "Racconti", uno "Feedback".
+3. **Moduli**: "Racconta un luogo" e "Cosa manca alla guida" (anonimo, senza nome né email) sono pagine del sito e inviano alla web app Apps Script (`doPost`). Niente Tally, per scelta di Edoardo (13 dicembre 2026). L'indirizzo del racconto deve esistere sulla mappa: si sceglie da una ricerca OpenStreetMap (Nominatim, solo su richiesta: il servizio vieta il completamento automatico).
+4. **Archivio**: **Google Sheets**. Un foglio "Racconti", uno "Feedback", scritti da Apps Script.
 5. **Dashboard admin**: web app **Google Apps Script** legata al foglio, distribuita con accesso "Solo io". Replica `design/admin.dc.html`: lista, dettaglio, Approva e pubblica / Scarta / Rimetti da leggere, tipo di luogo, quartiere, scheda Feedback.
 6. **Il sito legge i dati approvati** dal foglio (endpoint JSON pubblico esposto dalla stessa Apps Script, solo righe con Stato = Approvato, solo campi pubblici: mai l'email).
 7. **Coordinate**: alla approvazione, Apps Script converte l'indirizzo in lat/lng (`Maps.newGeocoder()`, gratuito in Apps Script) e le scrive nel foglio; l'admin può correggerle a mano.
@@ -23,7 +23,7 @@ Data · Nome del luogo · Città · Nazione · Indirizzo o zona · Racconto · T
 ## Cosa c'è in questa cartella
 - `design/*.dc.html` — il design approvato su Claude Design (riferimento visivo e di comportamento). Sono file di un formato interno: **non vanno pubblicati così**, vanno riscritti come HTML/CSS/JS normali. La logica JS dentro `<script type="text/x-dc">` mostra ricerca, filtri, pannello racconto, dashboard.
   - `home.dc.html` — home: apertura, mappa, ricerca a frase libera interpretata + "Prova con", filtro per destinazione, schede racconti, riquadro valori, invito, footer.
-  - `racconta.dc.html` — modulo racconto (diventerà il modulo Tally incorporato).
+  - `racconta.dc.html` — modulo racconto.
   - `feedback.dc.html` — feedback anonimo.
   - `admin.dc.html` — dashboard admin (dati di esempio).
 - `data/luoghi.json` — i 15 luoghi della redazione (11 Roma, Parigi, Nizza, Barcellona, Londra) da caricare come righe già approvate. **Verificare le coordinate dei luoghi fuori Roma** prima di pubblicare.
@@ -38,7 +38,7 @@ Data · Nome del luogo · Città · Nazione · Indirizzo o zona · Racconto · T
 - Mobile first, accessibile (contrasto, tastiera, testi alternativi), movimento lento e discreto, rispetta "riduci movimento".
 
 ## Prossimi passi suggeriti
-1. Scaffolding del sito statico in `site/` a partire da `design/home.dc.html` e dagli altri.
+1. Fatto: sito statico in `docs/`, la cartella pubblicata da GitHub Pages, a partire da `design/home.dc.html` e dagli altri.
 2. Mappa Leaflet con i dati di `data/luoghi.json` (poi dall'endpoint Apps Script).
 3. Codice Apps Script in `apps-script/` (`Code.gs` + `Admin.html`) per dashboard, endpoint JSON e geocoding.
-4. Istruzioni passo passo per Edoardo: creare i moduli Tally, collegarli al foglio, incollare lo script, pubblicare su GitHub Pages.
+4. Istruzioni passo passo per Edoardo: creare il foglio, incollare lo script, pubblicare su GitHub Pages.
