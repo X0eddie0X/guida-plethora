@@ -161,9 +161,21 @@
     return a;
   }
 
+  // Le frecce si vedono solo se c'è qualcosa da far scorrere.
+  function frecce() {
+    var g = $('griglia');
+    $('frecce').hidden = g.scrollWidth <= g.clientWidth + 1;
+  }
+  function scorri(verso) {
+    var g = $('griglia');
+    g.scrollBy({ left: verso * g.clientWidth * 0.8, behavior: ferma ? 'auto' : 'smooth' });
+  }
+
   function aggiorna() {
     var r = cerca(), n = r.trovati.length;
     $('griglia').replaceChildren.apply($('griglia'), r.trovati.map(scheda));
+    $('griglia').scrollLeft = 0;
+    frecce();
     $('vuoto').hidden = n > 0;
     $('capito').textContent = r.messaggio;
     $('capito').hidden = !r.messaggio;
@@ -324,6 +336,9 @@
   }
 
   $('cerca-citta').addEventListener('submit', cercaCitta);
+  $('prec').addEventListener('click', function () { scorri(-1); });
+  $('succ').addEventListener('click', function () { scorri(1); });
+  window.addEventListener('resize', frecce);
   $('tutti').addEventListener('click', function () { inquadra(luoghi); });
   $('cerca-frase').addEventListener('submit', function (e) { e.preventDefault(); vaiA('racconti'); });
   $('q').addEventListener('input', function () { stato.q = this.value; aggiorna(); });

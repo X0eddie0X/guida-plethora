@@ -110,10 +110,16 @@
 <section id="racconti" class="sezione crema">
 <div class="largo">
 <p class="etichetta">I racconti</p>
+<div class="testa-racconti">
 <h2>Le ultime scoperte</h2>
-<p class="racconti-intro">Le prime schede le ha scritte la redazione. Presto arriveranno i vostri racconti.</p>
+<div class="frecce" id="frecce">
+<button type="button" class="freccia" id="prec" aria-label="Luoghi precedenti"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button>
+<button type="button" class="freccia" id="succ" aria-label="Luoghi successivi"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+</div>
+</div>
+<p class="racconti-intro">Le prime schede le ha scritte la redazione. Ora arrivano anche i vostri racconti.</p>
 <noscript><p>Per vedere i luoghi e la mappa serve JavaScript attivo nel browser.</p></noscript>
-<div class="griglia" id="griglia"></div>
+<div class="griglia" id="griglia" role="region" aria-label="Elenco dei racconti, scorre in orizzontale" tabindex="0"></div>
 <div class="vuoto" id="vuoto" hidden>
 <p class="corsivo">Qui non abbiamo ancora un posto così.</p>
 <p class="piccolo">Se ne conosci uno, <a href="racconta.html">raccontacelo</a>.</p>
@@ -153,6 +159,7 @@
 <a href="#mappa">La guida</a>
 <a href="racconta.html">Racconta un luogo</a>
 <a href="feedback.html">Cosa manca alla guida</a>
+<a href="privacy.html">Privacy</a>
 <a id="instagram" href="#" hidden>Instagram ↗</a>
 </nav>
 </footer>

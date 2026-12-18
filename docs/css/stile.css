@@ -121,7 +121,12 @@ button{cursor:pointer}
 
 /* Schede */
 .racconti-intro{margin:16px 0 32px;max-width:680px;font-size:16px}
-.griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:32px}
+.testa-racconti{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.frecce{display:flex;gap:10px}
+.freccia{width:48px;height:48px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--sabbia);background:var(--bianco);color:var(--marrone);transition:background .3s,color .3s}
+.freccia:hover{background:var(--marrone);color:var(--carta)}
+.griglia{display:grid;grid-auto-flow:column;grid-auto-columns:min(82%,320px);gap:32px;align-items:stretch;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:20px;scrollbar-color:var(--sabbia) transparent}
+.griglia>*{scroll-snap-align:start}
 .scheda{position:relative;display:flex;flex-direction:column;background:var(--bianco);border:1px solid var(--crema)}
 .segno{display:flex;align-items:center;justify-content:center;aspect-ratio:16/7;overflow:hidden;background:var(--sabbia)}
 .segno svg{width:40px;height:40px;opacity:.6;transition:transform .5s}
@@ -233,3 +238,14 @@ button{cursor:pointer}
 .vie li+li{border-top:1px solid var(--crema)}
 .vie button{display:block;width:100%;min-height:48px;padding:10px 16px;border:0;background:var(--carta);text-align:left;font-size:16px;font-weight:300;line-height:1.4}
 .vie button:hover,.vie button:focus-visible{background:var(--crema)}
+.testo-lungo h2{margin:48px 0 12px;font-size:30px}
+.testo-lungo h2+p,.testo-lungo p+p,.testo-lungo ul+p{margin-top:12px}
+.testo-lungo .etichetta+h1{margin-top:20px}
+.testo-lungo .titolo+.corsivo{margin-top:20px}
+.testo-lungo ul{margin:12px 0 0;padding-left:20px}
+.testo-lungo li{margin-bottom:10px}
+.testo-lungo li::marker{color:var(--salvia)}
+.testo-lungo strong{font-weight:400}
+.testo-lungo mark{background:var(--sabbia);color:inherit;padding:0 4px}
+.testo-lungo .aggiornata{margin-top:48px;font-size:15px}
+.piede .piede-link{margin-top:12px;font-size:15px}

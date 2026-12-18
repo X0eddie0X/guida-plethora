@@ -17,6 +17,8 @@ a{color:#6E7A67}a:hover{color:#4A3B2F}
 .card img,.card .ph{transition:transform .5s}.card:hover .ph{transform:scale(1.03)}
 @media (max-width:700px){.sec{padding:60px 16px!important}.h1{font-size:40px!important}.cols4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.nav{display:none!important}.burger{display:flex!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.rail article{scroll-snap-align:start}
+.rail{scrollbar-color:#BDAF9E transparent}
 </style>
 </helmet>
 <div style="font-family:'Jost','Helvetica Neue',Arial,sans-serif;font-weight:300;font-size:18px;line-height:1.7;color:#4A3B2F;background:#F4EFE8;min-height:100%">
@@ -153,9 +155,15 @@ a{color:#6E7A67}a:hover{color:#4A3B2F}
 <section id="racconti" class="sec" style="padding:88px 24px;background:#EAE3D9">
 <div style="max-width:1160px;margin:0 auto">
 <p style="margin:0 0 14px;font-size:12px;font-weight:400;letter-spacing:0.25em;text-transform:uppercase;color:#6E7A67">I racconti</p>
-<h2 style="margin:0 0 32px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:38px;line-height:1.15">Le ultime scoperte</h2>
+<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 32px">
+<h2 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:38px;line-height:1.15">Le ultime scoperte</h2>
+<div style="display:flex;gap:10px">
+<button type="button" class="btn" onClick="{{railPrev}}" aria-label="Luoghi precedenti" style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid #BDAF9E;background:#FBF9F6;color:#4A3B2F;cursor:pointer"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"></path></svg></button>
+<button type="button" class="btn" onClick="{{railNext}}" aria-label="Luoghi successivi" style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid #BDAF9E;background:#FBF9F6;color:#4A3B2F;cursor:pointer"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"></path></svg></button>
+</div>
+</div>
 <p style="margin:-16px 0 32px;max-width:680px;font-size:16px">Le prime schede le ha scritte la redazione. Presto arriveranno i vostri racconti, con le vostre foto.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:32px">
+<div class="rail" style="display:grid;grid-auto-flow:column;grid-auto-columns:min(82%,320px);gap:32px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:20px;align-items:stretch">
 <sc-if value="{{show.aranci}}" hint-placeholder-val="{{ true }}">
 <article id="aranci" class="card" style="background:#FBF9F6;border:1px solid #EAE3D9">
 <button type="button" onClick="{{read.aranci}}" aria-label="Leggi il racconto del Giardino degli Aranci" style="display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;overflow:hidden"><div class="ph" style="width:100%;aspect-ratio:16 / 7;background:linear-gradient(160deg,#EAE3D9,#BDAF9E);display:flex;align-items:center;justify-content:center"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#4A3B2F" stroke-opacity="0.45" stroke-width="0.8" aria-hidden="true"><circle cx="20" cy="20" r="18.5"></circle><path d="M20 33V14M20 22l-6-5M20 19l6-5M20 26l-8-4M20 25l7-3M14 17l-2-4M26 14l2-4"></path></svg></div></button>
@@ -515,6 +523,8 @@ class Component extends DCLogic {
       })(),
       read: Object.keys(PL).reduce((o, k) => { o[k] = () => this.setState({ story: k, pinOpen: null }); return o; }, {}),
       closeStory: () => this.setState({ story: null }),
+      railPrev: (e) => { const r = e.currentTarget.closest('section').querySelector('.rail'); if (!r) return; const red = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; r.scrollBy({ left: -r.clientWidth * 0.8, behavior: red ? 'auto' : 'smooth' }); },
+      railNext: (e) => { const r = e.currentTarget.closest('section').querySelector('.rail'); if (!r) return; const red = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; r.scrollBy({ left: r.clientWidth * 0.8, behavior: red ? 'auto' : 'smooth' }); },
       story: (() => { const k = this.state.story, d = k && PL[k]; return d ? { on: true, name: d.name, meta: d.cat + ' · ' + d.zona + ', ' + d.city, text: d.text, addr: d.addr, info: d.info, onMap: () => this.setState({ story: null, pinOpen: k }) } : { on: false }; })(),
       pills: labels.map((label, i) => ({
         label,
