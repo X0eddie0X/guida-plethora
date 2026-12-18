@@ -15,3 +15,7 @@ Segui `GUIDA-PUBBLICAZIONE.md`.
 - `apps-script/` — ricezione dei moduli, dashboard admin e dati approvati, da incollare nel foglio Google
 - `design/` — il design fatto su Claude Design (riferimento, non si pubblica)
 - `CLAUDE.md` — istruzioni del progetto per Claude Code
+- `note/CONTESTO.md` — decisioni prese, stato e punti aperti
+- `note/PROCEDURE.md` — le operazioni da fare a mano (dominio, foglio, script, moderazione, privacy)
+
+Online su https://plethorabranches.com

@@ -1,5 +1,14 @@
 # PLETHORA · La guida — istruzioni per Claude Code
 
+## Leggi prima
+- `note/CONTESTO.md` — chi è Edoardo, cos'è PLETHORA, decisioni prese in ordine, stato attuale e punti aperti.
+- `note/PROCEDURE.md` — tutto quello che si fa a mano (GitHub, dominio, foglio, Apps Script, dashboard, privacy).
+
+Il sito è online su **https://plethorabranches.com** (GitHub Pages, cartella `docs/`, file `docs/CNAME`).
+Il repository è pubblico: niente dati personali, password o chiavi nei file. Tutto ciò che sta in `docs/` è pubblicato.
+Quando cambi un file in `apps-script/`, ricorda a Edoardo di incollarlo nel foglio e fare "Nuova versione" (PROCEDURE, sezione 6).
+A fine sessione aggiorna `note/CONTESTO.md` (decisioni e stato) e, se è nata una nuova operazione manuale, `note/PROCEDURE.md`.
+
 ## Cos'è
 Una guida collaborativa di luoghi "da vivere con calma" (caffè, enoteche, librerie, parchi, viste), a casa e in viaggio. Gli utenti raccontano un luogo con un modulo; l'admin (Edoardo) approva; i luoghi approvati compaiono sul sito con scheda, mappa e filtri.
 
@@ -37,8 +46,6 @@ Data · Nome del luogo · Città · Nazione · Indirizzo o zona · Racconto · T
 - Immagine delle schede: per ora un riquadro basso con il simbolo dell'albero a tratto sottile. Gli utenti non caricano foto.
 - Mobile first, accessibile (contrasto, tastiera, testi alternativi), movimento lento e discreto, rispetta "riduci movimento".
 
-## Prossimi passi suggeriti
-1. Fatto: sito statico in `docs/`, la cartella pubblicata da GitHub Pages, a partire da `design/home.dc.html` e dagli altri.
-2. Mappa Leaflet con i dati di `data/luoghi.json` (poi dall'endpoint Apps Script).
-3. Codice Apps Script in `apps-script/` (`Code.gs` + `Admin.html`) per dashboard, endpoint JSON e geocoding.
-4. Istruzioni passo passo per Edoardo: creare il foglio, incollare lo script, pubblicare su GitHub Pages.
+## Stato (18 dicembre 2026)
+Fatti: sito statico in `docs/`, mappa Leaflet, codice Apps Script con dashboard ed endpoint, foglio collegato (`docs/js/config.js`), pagina privacy, dominio plethorabranches.com.
+Punti aperti (dettagli in `note/CONTESTO.md`): foto dei luoghi da confermare con Edoardo, collegamento Instagram da compilare, coordinate fuori Roma da verificare, HTTPS forzato da controllare.
