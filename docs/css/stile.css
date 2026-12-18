@@ -122,6 +122,8 @@ button{cursor:pointer}
 /* Schede */
 .testa-racconti{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .frecce{display:flex;gap:10px}
+/* Col mouse si scorre con trackpad o barra, le frecce servono su telefono e tablet. */
+@media (hover:hover) and (pointer:fine){.frecce{display:none}}
 .freccia{width:48px;height:48px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--sabbia);background:var(--bianco);color:var(--marrone);transition:background .3s,color .3s}
 .freccia:hover{background:var(--marrone);color:var(--carta)}
 .griglia{margin-top:32px;display:grid;grid-auto-flow:column;grid-auto-columns:min(82%,320px);gap:32px;align-items:stretch;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:20px;scrollbar-color:var(--sabbia) transparent}
