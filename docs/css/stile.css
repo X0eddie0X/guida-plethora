@@ -120,8 +120,16 @@ button{cursor:pointer}
 .cerca .destinazione{margin:40px 0 12px}
 
 /* Schede */
-.griglia{margin-top:44px;display:grid;grid-auto-flow:column;grid-auto-columns:min(82%,320px);gap:32px;align-items:stretch;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:20px;scrollbar-color:var(--sabbia) transparent}
+.griglia{margin-top:44px;display:grid;grid-auto-flow:column;grid-auto-columns:min(82%,320px);gap:32px;align-items:stretch;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:20px}
 .griglia>*{scroll-snap-align:start}
+/* Col mouse la barra resta sempre visibile (sul Mac di norma compare solo mentre si scorre). Sul telefono vale quella del sistema. */
+@media (hover:hover) and (pointer:fine){
+  .griglia::-webkit-scrollbar{height:12px}
+  .griglia::-webkit-scrollbar-track{background:var(--carta);border:1px solid var(--sabbia)}
+  .griglia::-webkit-scrollbar-thumb{background:var(--sabbia);border:2px solid var(--carta)}
+  .griglia::-webkit-scrollbar-thumb:hover{background:var(--legno)}
+  @supports not selector(::-webkit-scrollbar){.griglia{scrollbar-color:var(--sabbia) var(--carta)}}
+}
 .scheda{position:relative;display:flex;flex-direction:column;background:var(--bianco);border:1px solid var(--crema)}
 .segno{display:flex;align-items:center;justify-content:center;aspect-ratio:16/7;overflow:hidden;background:var(--sabbia)}
 .segno svg{width:40px;height:40px;opacity:.6;transition:transform .5s}
