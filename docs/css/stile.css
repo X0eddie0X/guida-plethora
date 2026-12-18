@@ -120,13 +120,7 @@ button{cursor:pointer}
 .cerca .destinazione{margin:40px 0 12px}
 
 /* Schede */
-.testa-racconti{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.frecce{display:flex;gap:10px}
-/* Col mouse si scorre con trackpad o barra, le frecce servono su telefono e tablet. */
-@media (hover:hover) and (pointer:fine){.frecce{display:none}}
-.freccia{width:48px;height:48px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--sabbia);background:var(--bianco);color:var(--marrone);transition:background .3s,color .3s}
-.freccia:hover{background:var(--marrone);color:var(--carta)}
-.griglia{margin-top:32px;display:grid;grid-auto-flow:column;grid-auto-columns:min(82%,320px);gap:32px;align-items:stretch;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:20px;scrollbar-color:var(--sabbia) transparent}
+.griglia{margin-top:44px;display:grid;grid-auto-flow:column;grid-auto-columns:min(82%,320px);gap:32px;align-items:stretch;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:20px;scrollbar-color:var(--sabbia) transparent}
 .griglia>*{scroll-snap-align:start}
 .scheda{position:relative;display:flex;flex-direction:column;background:var(--bianco);border:1px solid var(--crema)}
 .segno{display:flex;align-items:center;justify-content:center;aspect-ratio:16/7;overflow:hidden;background:var(--sabbia)}
@@ -250,3 +244,5 @@ button{cursor:pointer}
 .testo-lungo mark{background:var(--sabbia);color:inherit;padding:0 4px}
 .testo-lungo .aggiornata{margin-top:48px;font-size:15px}
 .piede .piede-link{margin-top:12px;font-size:15px}
+@media (max-width:1060px) and (min-width:761px){.menu{gap:20px;letter-spacing:.1em}}
+@media (max-width:900px) and (min-width:761px){.menu{gap:14px;letter-spacing:.04em;font-size:12px}.marchio{letter-spacing:.2em}}
