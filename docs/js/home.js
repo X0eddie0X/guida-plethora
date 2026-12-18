@@ -161,10 +161,58 @@
     return a;
   }
 
+  /* Barra di scorrimento trascinabile (col mouse). */
+  function barra() {
+    var g = $('griglia'), b = $('barra'), c = $('cursore');
+    var troppo = g.scrollWidth <= g.clientWidth + 1;
+    b.style.visibility = troppo ? 'hidden' : 'visible';
+    if (troppo) return;
+    var tra = b.clientWidth;
+    var largo = Math.max(48, Math.round(tra * g.clientWidth / g.scrollWidth));
+    var corsa = tra - largo, durata = g.scrollWidth - g.clientWidth;
+    c.style.width = largo + 'px';
+    c.style.left = Math.round(corsa * g.scrollLeft / durata) + 'px';
+  }
+  function trascinaBarra() {
+    var g = $('griglia'), b = $('barra'), c = $('cursore');
+    var da = null;
+    function misure() {
+      var largo = c.offsetWidth;
+      return { corsa: b.clientWidth - largo, durata: g.scrollWidth - g.clientWidth, largo: largo };
+    }
+    g.addEventListener('scroll', barra);
+    window.addEventListener('resize', barra);
+    c.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      e.preventDefault();
+      e.stopPropagation();
+      try { c.setPointerCapture(e.pointerId); } catch (err) { /* il puntatore non è più attivo */ }
+      da = { x: e.clientX, sinistra: g.scrollLeft };
+      b.classList.add('trascina');
+      g.classList.add('trascina');
+    });
+    c.addEventListener('pointermove', function (e) {
+      if (!da) return;
+      var m = misure();
+      if (m.corsa > 0) g.scrollLeft = da.sinistra + (e.clientX - da.x) * m.durata / m.corsa;
+    });
+    function lascia() { da = null; b.classList.remove('trascina'); g.classList.remove('trascina'); }
+    c.addEventListener('pointerup', lascia);
+    c.addEventListener('pointercancel', lascia);
+    // Un clic sulla barra porta il cursore lì.
+    b.addEventListener('pointerdown', function (e) {
+      if (e.target !== b || e.button) return;
+      var m = misure(), r = b.getBoundingClientRect();
+      var x = Math.min(Math.max(e.clientX - r.left - m.largo / 2, 0), m.corsa);
+      g.scrollLeft = m.corsa > 0 ? x * m.durata / m.corsa : 0;
+    });
+  }
+
   function aggiorna() {
     var r = cerca(), n = r.trovati.length;
     $('griglia').replaceChildren.apply($('griglia'), r.trovati.map(scheda));
     $('griglia').scrollLeft = 0;
+    barra();
     $('vuoto').hidden = n > 0;
     $('capito').textContent = r.messaggio;
     $('capito').hidden = !r.messaggio;
@@ -325,6 +373,7 @@
   }
 
   $('cerca-citta').addEventListener('submit', cercaCitta);
+  trascinaBarra();
   $('tutti').addEventListener('click', function () { inquadra(luoghi); });
   $('cerca-frase').addEventListener('submit', function (e) { e.preventDefault(); vaiA('racconti'); });
   $('q').addEventListener('input', function () { stato.q = this.value; aggiorna(); });

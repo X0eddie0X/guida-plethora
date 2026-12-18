@@ -122,13 +122,16 @@ button{cursor:pointer}
 /* Schede */
 .griglia{margin-top:44px;display:grid;grid-auto-flow:column;grid-auto-columns:min(82%,320px);gap:32px;align-items:stretch;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:20px}
 .griglia>*{scroll-snap-align:start}
-/* Col mouse la barra resta sempre visibile (sul Mac di norma compare solo mentre si scorre). Sul telefono vale quella del sistema. */
+/* Col mouse: barra tutta nostra, sempre visibile e trascinabile (quella del sistema sul Mac compare solo mentre si scorre). */
+.barra{display:none;position:relative;height:14px;margin-top:2px;background:var(--carta);border:1px solid var(--sabbia);touch-action:none;cursor:pointer}
+.cursore{position:absolute;top:2px;bottom:2px;left:0;min-width:48px;background:var(--sabbia);cursor:grab;touch-action:none}
+.cursore:hover,.barra.trascina .cursore{background:var(--legno)}
+.barra.trascina .cursore{cursor:grabbing}
+.griglia.trascina{scroll-snap-type:none}
 @media (hover:hover) and (pointer:fine){
-  .griglia::-webkit-scrollbar{height:12px}
-  .griglia::-webkit-scrollbar-track{background:var(--carta);border:1px solid var(--sabbia)}
-  .griglia::-webkit-scrollbar-thumb{background:var(--sabbia);border:2px solid var(--carta)}
-  .griglia::-webkit-scrollbar-thumb:hover{background:var(--legno)}
-  @supports not selector(::-webkit-scrollbar){.griglia{scrollbar-color:var(--sabbia) var(--carta)}}
+  .griglia{scrollbar-width:none}
+  .griglia::-webkit-scrollbar{display:none}
+  .barra{display:block}
 }
 .scheda{position:relative;display:flex;flex-direction:column;background:var(--bianco);border:1px solid var(--crema)}
 .segno{display:flex;align-items:center;justify-content:center;aspect-ratio:16/7;overflow:hidden;background:var(--sabbia)}
